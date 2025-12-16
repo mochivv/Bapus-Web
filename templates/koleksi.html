@@ -1,0 +1,170 @@
+{% extends "index.html" %}
+
+{% block title %}Koleksi Batik Pustaka{% endblock %}
+
+{% block content %}
+
+<section class="koleksi-section">
+  <h2>Koleksi Motif Batik Nusantara</h2>
+  <p class="subtitle">Eksplorasi motif batik dari berbagai daerah di Indonesia.</p>
+
+  <!-- BOX KLASIFIKASI -->
+  <div class="cls-box">
+    <h3>Klasifikasi Gambar Batik</h3>
+    <input type="file" id="cls-file" accept="image/*">
+    <button type="button" class="btn-utama" onclick="kirimKlasifikasi()">
+      Klasifikasi Gambar
+    </button>
+
+  </div>
+
+  <!-- DATASET -->
+  <h3 class="section-title">Koleksi Dataset</h3>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Cari nama batik (contoh: Parang, Megamendung, Bali...)"
+      onkeyup="filterBatik()">
+  </div>
+  <div class="motif-grid">
+    {% for class_name, images in koleksi.items() %}
+    <div class="motif-card dataset-card"
+      data-search="{{ BATIK_INFO[class_name].nama }} {{ BATIK_INFO[class_name].asal }}">
+
+      <div class="motif-images">
+        {% for img in images %}
+        <img src="{{ img }}" data-nama="{{ BATIK_INFO[class_name].nama }}" data-asal="{{ BATIK_INFO[class_name].asal }}"
+          data-makna="{{ BATIK_INFO[class_name].makna }}" onclick="openBatikInfo(this)">
+        {% endfor %}
+
+      </div>
+
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- UPLOAD USER -->
+  <h3 class="section-title">Koleksi Tambahan (Upload Pengguna)</h3>
+  <div class="motif-grid">
+
+    {% if user_meta %}
+    {% for item in user_meta %}
+    <div class="motif-card user-card" data-search="{{ item.nama }} {{ item.asal }}">
+
+      <div class="motif-images">
+        <img src="{{ url_for('static', filename=item.image) }}" data-nama="{{ item.nama }}" data-asal="{{ item.asal }}"
+          data-makna="{{ item.makna }}" onclick="openBatikInfo(this)">
+      </div>
+
+      <form action="/hapus_koleksi" method="POST" onsubmit="return confirm('Hapus koleksi ini?')">
+        <input type="hidden" name="filename" value="{{ item.image.split('/')[-1] }}">
+        <button class="btn-hapus">Hapus</button>
+      </form>
+
+    </div>
+    {% endfor %}
+    {% else %}
+    <p class="subtitle">Belum ada koleksi tambahan dari pengguna.</p>
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- MODAL DESKRIPSI -->
+<div id="batikModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('batikModal')">&times;</span>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDescription"></p>
+  </div>
+</div>
+
+<!-- MODAL HASIL KLASIFIKASI -->
+<div id="clsModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('clsModal')">&times;</span>
+    <h2 id="clsTitle"></h2>
+    <p id="clsDesc"></p>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block script %}
+<script>
+  /* =========================
+     MODAL UMUM
+  ========================= */
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("show");
+  }
+
+  window.addEventListener("click", e => {
+    if (e.target.classList.contains("modal")) {
+      e.target.classList.remove("show");
+    }
+  });
+
+  /* =========================
+     POPUP INFO BATIK (GALLERY)
+  ========================= */
+  function openBatikInfo(el) {
+    document.getElementById("modalTitle").innerText = el.dataset.nama;
+    document.getElementById("modalDescription").innerHTML = `
+    <strong>Asal:</strong> ${el.dataset.asal}<br>
+    <strong>Makna:</strong> ${el.dataset.makna}
+  `;
+    document.getElementById("batikModal").classList.add("show");
+  }
+
+  /* =========================
+     KLASIFIKASI (FETCH)
+  ========================= */
+  function kirimKlasifikasi() {
+    const fileInput = document.getElementById("cls-file");
+
+    if (!fileInput.files.length) return;
+
+    const formData = new FormData();
+    formData.append("file", fileInput.files[0]);
+
+    fetch("/klasifikasi_ajax", {
+      method: "POST",
+      body: formData
+    })
+      .then(res => res.json())
+      .then(data => bukaPopupKlasifikasi(data))
+      .catch(() => bukaPopupKlasifikasi({
+        nama: "Error",
+        asal: "-",
+        makna: "Gagal memproses gambar.",
+        confidence: 0
+      }));
+  }
+
+  /* =========================
+     POPUP HASIL KLASIFIKASI
+  ========================= */
+  function bukaPopupKlasifikasi(data) {
+    document.getElementById("clsTitle").innerText =
+      data.nama || "Tidak dikenali";
+
+    document.getElementById("clsDesc").innerHTML = `
+    <strong>Asal:</strong> ${data.asal || "-"}<br>
+    <strong>Makna:</strong> ${data.makna || "Model tidak yakin."}<br><br>
+    <strong>Akurasi:</strong> ${data.confidence ?? 0}%
+  `;
+
+    document.getElementById("clsModal").classList.add("show");
+  }
+
+  /* =========================
+     SEARCH (NAMA + ASAL)
+  ========================= */
+  function filterBatik() {
+    const key = document.getElementById("searchInput").value.toLowerCase();
+    document.querySelectorAll(".dataset-card").forEach(card => {
+      const text = card.dataset.search.toLowerCase();
+      card.style.display = text.includes(key) ? "block" : "none";
+    });
+  }
+</script>
+{% endblock %}

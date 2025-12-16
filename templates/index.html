@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{% block title %}Batik Pustaka{% endblock %}</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-logo-wrapper">
+        <img src="{{ url_for('static', filename='img/logo.png') }}" class="navbar-logo-img">
+        <h1 class="navbar-logo-text">Batik Pustaka</h1>
+      </div>
+      <div class="nav-links">
+        <a href="/" class="nav-item {% if request.path == '/' %}active{% endif %}">Beranda</a>
+        <a href="/koleksi" class="nav-item {% if request.path == '/koleksi' %}active{% endif %}">Koleksi</a>
+        <a href="/kontak" class="nav-item {% if request.path == '/kontak' %}active{% endif %}">Kontak</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  {% block content %}{% endblock %}
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Batik Pustaka | Menjaga Warisan Budaya Nusantara</p>
+  </footer>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      document.body.classList.add("fade-in");
+    });
+  </script>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      document.body.classList.add("fade-in");
+    });
+  </script>
+
+  {% block script %}{% endblock %}
+</body>
+
+
+</body>
+
+</html>

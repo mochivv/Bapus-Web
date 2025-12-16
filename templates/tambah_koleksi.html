@@ -1,0 +1,46 @@
+{% extends "index.html" %}
+{% block title %}Tambah Koleksi{% endblock %}
+
+{% block content %}
+<section class="koleksi-section">
+  <div class="container">
+
+    <h2>Tambah Koleksi Batik</h2>
+    <p class="subtitle">
+      Unggah gambar batik beserta informasi asal dan maknanya.
+    </p>
+
+    <form class="contact-form"
+          action="/upload_koleksi"
+          method="POST"
+          enctype="multipart/form-data">
+
+      <div class="form-group">
+        <label for="file">Foto Batik</label>
+        <input type="file" id="file" name="file" accept="image/*" required>
+      </div>
+
+      <div class="form-group">
+        <label for="nama_batik">Nama Batik</label>
+        <input type="text" id="nama_batik" name="nama_batik" required>
+      </div>
+
+      <div class="form-group">
+        <label for="asal">Asal Daerah</label>
+        <input type="text" id="asal" name="asal" required>
+      </div>
+
+      <div class="form-group">
+        <label for="makna">Makna Batik</label>
+        <textarea id="makna" name="makna" rows="4" required></textarea>
+      </div>
+
+      <button type="submit" class="btn-utama">
+        Simpan ke Koleksi
+      </button>
+
+    </form>
+
+  </div>
+</section>
+{% endblock %}

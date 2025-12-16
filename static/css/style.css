@@ -1,0 +1,654 @@
+/* ============================================================
+   GLOBAL RESET
+============================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: #f8f4ef;
+    color: #3b2f2f;
+    opacity: 0;
+    transition: opacity .4s ease;
+}
+
+body.fade-in { opacity: 1; }
+body.fade-out { opacity: 0; }
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+.navbar {
+    background: #4a3a33;
+    padding: 12px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar-container {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar-logo-img {
+    width: 48px;
+    height: 48px;
+}
+
+.navbar-logo-text {
+    font-size: 22px;
+    font-weight: 600;
+    color: #eadbc8;
+}
+
+.nav-links .nav-item {
+    color: #f3e9db;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 500;
+    transition: .2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    color: #d7b68a;
+}
+
+/* ============================================================
+   HERO
+============================================================ */
+.hero {
+    height: 85vh;
+    background: linear-gradient(
+        rgba(60, 40, 30, 0.45),
+        rgba(60, 40, 30, 0.45)
+    ),
+    url('/static/img/hero-batik.jpg') center/cover no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 650px;
+    color: #fffaf1;
+}
+
+.hero h2 {
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+}
+
+.hero h2 span {
+    color: #e3c18f;
+}
+
+.hero p {
+    color: #f0e4d6;
+    margin-bottom: 20px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+.btn-utama,
+.btn-scan,
+.btn-upload {
+    padding: 12px 25px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn-utama {
+    background: #6d4c41;
+    color: #f8ead8;
+}
+.btn-utama:hover { background: #5b3f36; }
+
+.btn-scan {
+    background: #a9825a;
+    color: white;
+}
+.btn-scan:hover { background: #8c6a48; }
+
+.btn-upload {
+    background: #795838;
+    color: #f8ead8;
+}
+.btn-upload:hover { background: #694c31; }
+
+/* ============================================================
+   ABOUT
+============================================================ */
+.about {
+    padding: 70px 20px;
+    background: linear-gradient(180deg, #f7f3ed, #f0ebe4);
+    text-align: center;
+    border-top: 2px solid #d8ccc0;
+    border-bottom: 2px solid #d8ccc0;
+}
+
+.about h3 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #4a3b32;
+    margin-bottom: 18px;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.75;
+    color: #5e5348;
+    font-size: 1.05rem;
+    background: #fffdf9;
+    padding: 22px 30px;
+    border-radius: 12px;
+    border: 1px solid #e5d8c8;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* ============================================================
+   GALLERY
+============================================================ */
+.gallery {
+    padding: 70px 20px;
+    background: #fbf8f4;
+    text-align: center;
+}
+
+.gallery h3 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #4a3b32;
+    margin-bottom: 28px;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.gallery-container img {
+    width: 100%;
+    height: 180px;
+    border-radius: 14px;
+    object-fit: cover;
+    border: 2px solid #e0d0c0;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s;
+}
+
+.gallery-container img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 7px 18px rgba(0,0,0,0.22);
+    border-color: #cdb69f;
+}
+
+/* ============================================================
+   KOLEKSI GRID
+============================================================ */
+.motif-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 25px;
+}
+
+@media (max-width: 1200px) {
+    .motif-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .motif-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .motif-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.motif-card {
+    background: #ffffff;
+    border: 1px solid #e2d5c3;
+    border-radius: 14px;
+    padding: 18px;
+    transition: .25s ease;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+.motif-card:hover {
+    transform: translateY(-4px);
+}
+
+.motif-images img {
+    width: 100%;
+    height: 260px;
+    border-radius: 10px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: .2s;
+}
+.motif-images img:hover { opacity: 0.85; }
+
+
+/* ============================================================
+   CLASSIFICATION BOX
+============================================================ */
+.cls-box {
+    width: 100%;
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 2px solid #e5d5c3;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    position: relative;
+    z-index: 10;
+}
+
+.cls-box input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #d1c1b2;
+    background: #faf7f3;
+    margin-bottom: 22px;
+}
+
+.cls-box .btn-utama {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+/* ============================================================
+   HASIL KLASIFIKASI
+============================================================ */
+.preview-img {
+    width: 280px;
+    border-radius: 12px;
+    margin: 25px auto;
+    display: block;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.result-box {
+    padding: 25px;
+    max-width: 600px;
+    margin: 15px auto;
+    background: #ffffff;
+    border: 1px solid #e5d6c4;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+
+.form-label {
+  font-weight: 600;
+  color: #3b2f2f;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.input-text, .input-textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #c8b8a8;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 14px;
+  color: #3b2f2f;
+}
+
+/* ============================================================
+   MODAL FIX — BENAR-BENAR DI TENGAH (VERSI FINAL)
+============================================================ */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(2px);
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+}
+
+.modal.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: #fffaf5;
+    padding: 30px;
+    width: 90%;
+    max-width: 460px;
+    border-radius: 14px;
+    border: 2px solid #ccb8a4;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+
+    position: relative;
+    animation: modalPop .25s ease-out;
+    text-align: center;
+}
+
+.modal .close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    font-size: 26px;
+    cursor: pointer;
+    color: #7a5a4a;
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: translateY(-18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+@keyframes modalPop {
+    from { opacity: 0; transform: translateY(-18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   USER UPLOAD CARD + DELETE BUTTON
+============================================================ */
+
+.user-card {
+    position: relative;
+}
+
+/* Tombol hapus */
+.btn-hapus {
+    margin-top: 12px;
+    width: 100%;
+    padding: 10px;
+    background: #b23b3b;
+    color: #fff7f0;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.btn-hapus:hover {
+    background: #992e2e;
+    transform: translateY(-2px);
+}
+
+/* Tambahan spacing untuk motif-card upload user */
+.user-card .motif-images img {
+    border: 2px solid #e1cfc1;
+}
+
+
+/* ============================================================
+   TAMBAH KOLEKSI LAYOUT BARU
+============================================================ */
+
+.koleksi-section {
+    width: 95%;
+    max-width: 1600px;
+    margin: 60px auto;
+    display: flex;
+    flex-direction: column;     /* <<< kunci utama */
+    align-items: center;        /* center semua elemen */
+    text-align: center;         /* heading & konten jadi center */
+    gap: 30px;                  /* jarak heading ↔ card */
+}
+
+
+/* Judul Kiri */
+.koleksi-info {
+    flex: 1;
+    padding-top: 20px;
+}
+
+.koleksi-info h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #3b2f2f;
+    margin-bottom: 8px;
+}
+
+.koleksi-info p {
+    font-size: 16px;
+    color: #6d655c;
+}
+
+/* Box Form (Kanan) */
+.upload-box {
+    flex: 1;
+    margin: 40px auto 0;
+    max-width: 520px;
+    padding: 30px 28px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e6d9ce;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* Judul Form */
+.upload-box h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #3b2f2f;
+    margin-bottom: 18px;
+}
+
+/* Label */
+.form-label {
+    font-weight: 600;
+    color: #3b2f2f;
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* Input */
+.input-text,
+.input-textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d4c5b5;
+    border-radius: 10px;
+    background: #fcfbf9;
+    font-size: 15px;
+    color: #3b2f2f;
+    margin-bottom: 14px;
+    transition: .25s ease;
+}
+
+.input-text:focus,
+.input-textarea:focus {
+    border-color: #a9825a;
+    box-shadow: 0 0 6px rgba(169,130,90,0.3);
+}
+
+.input-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* File Upload */
+.upload-box input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d4c5b5;
+    background: #f7f3ef;
+    border-radius: 10px;
+    margin-top: 8px;
+    margin-bottom: 14px;
+}
+
+/* Tombol */
+.upload-box .btn-upload {
+    width: 100%;
+    padding: 14px;
+    background: #795838;
+    color: #fff6eb;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.upload-box .btn-upload:hover {
+    background: #66482e;
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+    .koleksi-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .upload-box {
+        margin: auto;
+    }
+
+    .koleksi-info {
+        text-align: center;
+    }
+}
+
+
+/* ============================================================
+   KONTAK – DESAIN COKLAT KLASIK ELEGAN
+============================================================ */
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 35px 40px;
+    background: #fcf8f4;
+    border: 2px solid #e6d5c7;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.container h2 {
+    font-size: 32px;
+    font-weight: 600;
+    color: #4a3b32;
+    margin-bottom: 10px;
+}
+
+.container p {
+    color: #6d5d52;
+    margin-bottom: 30px;
+    font-size: 1.05rem;
+}
+
+/* Form Contact */
+.contact-form {
+    text-align: left;
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 600;
+    color: #4a3b32;
+    margin-bottom: 6px;
+    margin-top: 18px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbb8a7;
+    border-radius: 10px;
+    background: #fdfbf8;
+    font-size: 15px;
+    color: #4a3b32;
+    transition: .25s;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #a9825a;
+    box-shadow: 0 0 6px rgba(169,130,90,0.3);
+}
+
+/* Tombol Submit */
+.contact-form button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: #6d4c41;
+    color: #f8ead8;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: .25s;
+}
+
+.contact-form button:hover {
+    background: #553a32;
+    transform: translateY(-2px);
+}
+
+/* Fade Transition */
+body.fade-in { opacity: 1; }
+body.fade-out { opacity: 0; }
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer {
+    margin-top: 60px;
+    background: #4a3a33;
+    color: #f3e9d8;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+}

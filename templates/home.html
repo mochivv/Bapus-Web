@@ -1,0 +1,35 @@
+{% extends "index.html" %}
+
+{% block title %}Beranda | Batik Pustaka{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="hero-content">
+    <h2>Selamat Datang di <span>Batik Pustaka</span></h2>
+    <p>Temukan keindahan dan filosofi batik Nusantara yang sarat makna dan nilai budaya.</p>
+    <div class="hero-buttons">
+      <button onclick="window.location.href='/koleksi'" class="btn-utama">Lihat Koleksi</button>
+      <button onclick="window.location.href='/tambah_koleksi'" class="btn-scan">Upload Gambar Batik</button>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <h3>Tentang Kami</h3>
+  <p>
+    Batik Pustaka adalah wadah digital untuk melestarikan warisan budaya batik Indonesia.
+    Kami memperkenalkan berbagai motif batik dari seluruh penjuru Nusantara, lengkap dengan makna dan cerita di balik tiap helai kain.
+  </p>
+</section>
+
+<section class="gallery">
+  <h3>Galeri Pilihan</h3>
+  <div class="gallery-container">
+    <img src="{{ url_for('static', filename='img/batik1.png') }}">
+    <img src="{{ url_for('static', filename='img/batik2.jpg') }}">
+    <img src="{{ url_for('static', filename='img/batik3.jpg') }}">
+  </div>
+</section>
+
+{% endblock %}
